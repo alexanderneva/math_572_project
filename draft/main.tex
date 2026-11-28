@@ -1,20 +1,23 @@
-\documentclass[12pt]{article}
+\documentclass[12pt,a4paper]{article}
 \usepackage[colorlinks]{hyperref}
 \input{preamble.tex}
-\title{Math 572: Final Project Report}
+\title{Math 572: 3 Scenarios for 3 Nations}
 \author{Alexander Shulhan}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-  Mutual fear model abstract
+  This report examines Lewis Fry Richardson's linear differential equation framework for arms race dynamics, progressing from an undamped two-nation mutual-fear system to damped two-nation and three-nation models. Using eigenvalue analysis, equilibrium coordinate shifts, and the Routh--Hurwitz stability criteria, we identify the conditions under which military spending stabilizes or escalates. Numerical phase-plane and vector-field simulations in GNU Octave illustrate how economic dampening, grievances, goodwill, and alliances shape geopolitical stability across three distinct three-nation scenarios. In the appendix, we characterize the hyperbola of the undamped solutions.
 \end{abstract}
 \section{Introduction}
-\cite{richardson1960arms}
+Lewis Fry Richardson is known for many things. In particular, studying the mutual fear model of the spending of nations in an arms race\cite{gleditsch2020richardson}
+\cite{richardson1960arms}. The object of this work is to develop solutions for damped and undamped systems for two nations; and, building upon this, to examine 3 scenarios for 3 nations. 
+What concerns us is under what conditions do these nations reacting to one another create an arms race, or when the solutions will tend toward cessation of expenditure. 
+
 \section{Formulation of the Mathematical Model}
-\subsection{Model 1}
-The initial value problem for model 1 is given by
-\begin{equation}\label{model1}
+\subsection{Mutual Fear}
+For nations A and B, the initial value problem for model 1 is given by
+\begin{equation}\label{eq:model1}
   \begin{bmatrix}
     x^{\prime}\\
     y^{\prime}
@@ -28,7 +31,21 @@ The initial value problem for model 1 is given by
       y
   \end{bmatrix},\quad x(0)=x_0,~y(0)=y_0,\quad a,b>0
 \end{equation}
-where $a$ and $b$ represent the spending per unit time of nations $A$ and $B$ respectively.
+where $a$ and $b$ represent the spending per unit time of nations $A$ and $B$ respectively. This is a system with feedback where nation A spends in proportion to nation B's spending. The mutual fear is in the sense that if nation A is becoming stronger than nation B, nation B wants to follow suit to ensure their own protection. It's not ``fear of missing out" it's fear of being wiped out. The solution is discussed in \autoref{sec:mutual}.
+\subsubsection{Mutual Fear Analysis and Interpretation}
+We can see that at $p^\star=\left[0,0\right]^T$ our solution is zero. Hence, $p^\star$ is an equilibrium. It is the only equilibrium because the system is linear, comprised of two equations in two unknowns. 
+The eigenvectors $v_1,v_2$ and eigenvalues $\lambda_1,\lambda_2$ of \autoref{eq:model1} are
+\begin{equation*}
+  \lambda_1,\lambda_2 = \pm \sqrt{ab},\quad P:=\left[v_1~v_2\right]=\begin{bmatrix}\sqrt{\frac{a}{a+b}} & \sqrt{\frac{a}{a+b}}\\
+  \sqrt{\frac{b}{a+b}} & -\sqrt{\frac{b}{a+b}}
+\end{bmatrix}
+\end{equation*}
+With $\text{sign}(\lambda_1)\neq\text{sign}(\lambda_2)$ this implies $p^\star$ is a saddle node. Some trajectories are presented in \autoref{fig:hyperbola}. Applying the principle of superposition, we obtain a general form of the solution $\psi$ given by
+\begin{equation}
+  \psi(t) = c_1e^{\sqrt{ab}t}v_1 + c_2 e^{-\sqrt{ab}t}v_2,\quad c_1,c_2 \in \R
+\end{equation}
+where $c_1$ and $c_2$ are the initial expenditures of each nation before the commencement of the scenario.
+
 \subsection{Richardson}
 The initial value problem for the Richardson model is given by
 \begin{equation}\label{richardson}
@@ -49,44 +66,13 @@ where
 \[
   q:=\begin{bmatrix}r\\ s\end{bmatrix},r,s\in\R.
 \]
-
-\section{Solution to the Problem}
-\subsection{Undamped Case}
-\subsubsection{Undamped Analysis}
-The initial value problem for the undamped model is given by
-\begin{equation}\label{eq:model1}
-  \begin{bmatrix}
-    x^{\prime}\\
-    y^{\prime}
-  \end{bmatrix} = 
-  \begin{bmatrix}
-    0 & a \\
-    b & 0 
-    \end{bmatrix}
-    \begin{bmatrix}
-      x \\ 
-      y
-  \end{bmatrix},\quad x(0)=x_0,~y(0)=y_0,\quad a,b>0
-\end{equation}
-where $a$ and $b$ represent the spending per unit time of nations $A$ and $B$ respectively.
-\subsubsection{Eigenvalues Determine Stability}
-  The eigenvectors $v_1,v_2$ and eigenvalues $\lambda_1,\lambda_2$ of \autoref{eq:model1} are
-\begin{equation*}
-  \lambda_1,\lambda_2 = \pm \sqrt{ab},\quad P:=\left[v_1~v_2\right]=\begin{bmatrix}\sqrt{\frac{a}{a+b}} & \sqrt{\frac{a}{a+b}}\\
-  \sqrt{\frac{b}{a+b}} & -\sqrt{\frac{b}{a+b}}
-\end{bmatrix}
-\end{equation*}
-$\text{sign}(\lambda_1)\neq\text{sign}(\lambda_2)$ implies $p^\star$ is a saddle node.
-\begin{equation}
-  \psi(t) = c_1e^{\sqrt{ab}t}v_1 + c_2 e^{-\sqrt{ab}t}v_2,\quad c_1,c_2 \in \R
-\end{equation}
-\begin{figure}
+\begin{figure}[h]
   \centering 
   \includegraphics[height=0.9\textheight,width=\textwidth]{../figures/model_1_curves.png}
   \caption{Hyperbolae}
+  \label{fig:hyperbola}
 \end{figure}
-\section{2 Nations}
-\subsection{Damped Case}
+\section{Economic Dampening}
 The initial value problem for the Richardson model is given by
 \begin{equation}\label{eq:richardson}
   \begin{bmatrix}
@@ -108,8 +94,7 @@ The initial value problem for the Richardson model is given by
     -m & a \\
     b & -n \end{bmatrix}
   \]
-  For characteristic polynomial $p(\lambda)$, recall the 2D Routh-Hurwitz conditions
-  \cite[Chap. 3]{MoghadasJaberiDouraki2019}. That is, $A$ defines a stable system if in
+  For characteristic polynomial $p(\lambda)$, recall the 2D Routh-Hurwitz conditions \cite[Chap. 3]{MoghadasJaberiDouraki2019}. That is, $A$ defines a stable system if in
   \[
     p(\lambda)=\lambda^2-(\text{Tr }A)\lambda+\det{A}
   \]
@@ -256,13 +241,25 @@ The initial value problem for the Richardson model is given by
   \end{itemize}
 
 \section{Discusssion}
-
-
+\section{Future Work}
+  \begin{itemize}
+    \item Streamline the codebase for less plugging in of parameters to generate the plots
+    \item Study the drift terms $\left[g_1,g_2,g_3\right]$ more in depth
+    \item Transform into hyperbolic coordinates
+      \begin{equation*}
+	\left[u,v\right]^T=\left[A\cosh(\sqrt{ab}t+\phi),A\sinh(\sqrt{ab}t+\phi)\right]^T
+      \end{equation*}
+  to study the phase angle $\phi$ of the solution, and to extend the phase angle to the 3D case.
+  \begin{itemize}
+    \item \textbf{Idea: } the idea behind this is to compress the information about the parameters into a single value $\phi$ and to use it in conjunction with $\det{A}$ for a deeper understanding of Richardson's system.
+  \end{itemize}
+\item Study Richardson's work to further understand his point of view on arm's race modelling.
+\end{itemize}
 \bibliographystyle{apalike}
 \bibliography{references}
 
 \appendix
-\section{Solving Model 1}
+\section{Solving Mutual Fear}\label{sec:mutual}
 Following \cite[Chap. 7~]{boyce2013elementary} to solve \ref{model1} we look for a fundamental solution set given by the eigenvectors of the matrix 
 \begin{equation}
   A := \begin{bmatrix}
@@ -568,14 +565,12 @@ The $x$- and $y$- nullclines for the damped model are given by solving the syste
     b & -n\\
     \end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}+\begin{bmatrix}r\\s\end{bmatrix} \\
   \end{align*}
-  for $x$ in terms of $y$ and $y$ in terms of $x$ respectively.
+  for $x$ in terms of $y$ and $y$ in terms of $x$ respectively. Rearranging gives
+  \begin{align*}
+    x &= \frac{a}{m}y + \frac{r}{m}\\
+    y &= \frac{b}{n}x + \frac{s}{n}
+  \end{align*}
 \subsection{Plotting}
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=\textwidth]{../figures/richardson_curves.png}
-  \caption{Phase Portrait for Richardson model}
-  \label{phase2}
-\end{figure}
 
 \begin{figure}[h]
   \centering
