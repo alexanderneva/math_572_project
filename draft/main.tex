@@ -1,5 +1,6 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage[colorlinks]{hyperref}
+\usepackage{listings,xcolor}
 \input{preamble.tex}
 \title{Math 572: 3 Scenarios for 3 Nations}
 \author{Alexander Shulhan}
@@ -40,38 +41,12 @@ The eigenvectors $v_1,v_2$ and eigenvalues $\lambda_1,\lambda_2$ of \autoref{eq:
   \sqrt{\frac{b}{a+b}} & -\sqrt{\frac{b}{a+b}}
 \end{bmatrix}
 \end{equation*}
-With $\text{sign}(\lambda_1)\neq\text{sign}(\lambda_2)$ this implies $p^\star$ is a saddle node. Some trajectories are presented in \autoref{fig:hyperbola}. Applying the principle of superposition, we obtain a general form of the solution $\psi$ given by
+With $\text{sign}(\lambda_1)\neq\text{sign}(\lambda_2)$ this implies $p^\star$ is a saddle point. Some trajectories are presented in \autoref{fig:phase1}. Applying the principle of superposition, we obtain a general form of the solution $\psi$ given by
 \begin{equation}
   \psi(t) = c_1e^{\sqrt{ab}t}v_1 + c_2 e^{-\sqrt{ab}t}v_2,\quad c_1,c_2 \in \R
 \end{equation}
-where $c_1$ and $c_2$ are the initial expenditures of each nation before the commencement of the scenario.
+where $c_1$ and $c_2$ are determined from the initial conditions of \autoref{eq:model1}.
 
-\subsection{Richardson}
-The initial value problem for the Richardson model is given by
-\begin{equation}\label{richardson}
-  \begin{bmatrix}
-    x^{\prime}\\
-    y^{\prime}
-  \end{bmatrix} = 
-  \begin{bmatrix}
-    -m & a \\
-    b & -n 
-    \end{bmatrix}
-    \begin{bmatrix}
-      x \\ 
-      y
-  \end{bmatrix}+q,\quad x(0)=x_0,~y(0)=y_0,\quad a,b,m,n>0
-\end{equation}
-where 
-\[
-  q:=\begin{bmatrix}r\\ s\end{bmatrix},r,s\in\R.
-\]
-\begin{figure}[h]
-  \centering 
-  \includegraphics[height=0.9\textheight,width=\textwidth]{../figures/model_1_curves.png}
-  \caption{Hyperbolae}
-  \label{fig:hyperbola}
-\end{figure}
 \section{Economic Dampening}
 The initial value problem for the Richardson model is given by
 \begin{equation}\label{eq:richardson}
@@ -86,8 +61,13 @@ The initial value problem for the Richardson model is given by
     \begin{bmatrix}
       x \\ 
       y
-      \end{bmatrix}+\begin{bmatrix}r \\ s\end{bmatrix},~x(0)=x_0,~y(0)=y_0,~a,b,m,n>0,r,s\in\R
+  \end{bmatrix}+g,\quad x(0)=x_0,~y(0)=y_0,\quad a,b,m,n>0
 \end{equation}
+where 
+\[
+  g:=\begin{bmatrix}g_1\\ g_2\end{bmatrix},g_1,g_2\in\R.
+\]
+The process for finding $p^\star$ is shown in \autoref{sec:solverich}. This process generalizes to the 3 nation case. 
 \subsection{Routh-Hurwitz}
   Let \[
     A:=\begin{bmatrix}
@@ -100,6 +80,34 @@ The initial value problem for the Richardson model is given by
   \]
   $\text{Tr }A < 0$ and $\det{A}>0$.
   Since the $\text{Tr }A<0$ (\autoref{eq:tr}), the character of our solutions can be seen from the determinant of our matrix $A$.
+  \subsection{Intepretation of the Damped Model}
+$m,n$ provide economic dampening in proportion to a nations own spending. These terms provide stability to the system since 
+\begin{equation}\label{eq:tr}\text{Tr }A = -m-n <0\end{equation}. $g_1$ and $g_2$ determine how far the equilibrium $p^\star$ will be from $(0,0)$. If we want to discourage runaway military spending, we would look to scenarios where we can say nation A and nation B have mutual good will \cite[Chap. 2, p. 16]{richardson1960arms} or no \emph{grievances} toward one another. Mathematically, we can represent this is $g_i<0$.
+\subsection{Plotting}
+
+\subsubsection{Mutual Grievances}
+In \href{https://octave.org/}{GNU Octave}, we have numerically simulated some scenarios to demonstrate some the qualitative behaviour of the damped 2 nation model. The value input to the system are given in the titles of the plots. We simply solved the system using \texttt{ode45} for initial conditions evenly spaced on a circle around the origin. Numerical codes are provided in \autoref{sec:codes}.
+\begin{figure}[h]
+  \centering
+  \includegraphics[height=0.7\textheight,width=\textwidth]{../figures/richardson_curves_1_1.png}
+  \label{fig:phase3}
+\end{figure}
+
+\subsubsection{Nation B Good Will}
+ $r>0,s<0$
+\begin{figure}[h]
+  \centering
+  \includegraphics[height=0.9\textheight,width=\textwidth]{../figures/richardson_curves_1_-1.png}
+  \label{fig:phase4}
+\end{figure}
+
+\subsubsection{Common Good Will }
+$r,s<0$
+\begin{figure}[h]
+  \centering
+  \includegraphics[height=0.9\textheight,width=\textwidth]{../figures/richardson_curves_-1_-1.5.png}
+  \label{fig:phase5}
+\end{figure}
 %\begin{block}{Interpretation of Determinant}
 %\begin{align*}
 %  \det{A} &=  \begin{vmatrix}
@@ -114,27 +122,7 @@ The initial value problem for the Richardson model is given by
 %  \end{itemize}
 %\end{block}
 
-  Let $A$ denote the matrix from \autoref{eq:richardson} and $w:=\left[r,s\right]^T$. Assuming that $\det{A}\neq0$, we can find the equilibrium $p^\star=\left(x^\star,y^\star\right)$. By solving 
-\subsection{Finding the Equilibrium}
-    \begin{align*}
-      0&=Ap^\star+w\\
-      \implies p^\star&=-A^{-1}w.
-    \end{align*}
-  We can shift coordinates to center our system at the equilibrium by making the transformation
-    \begin{equation}
-      \tilde{v}=v-p^\star
-    \end{equation}
-  \subsection{Animosity}
-  \begin{itemize}
-    \item Equilibrium shifts from quadrant I to III as the determinant changes sign
-  \end{itemize}
-
-\subsection{Observations}
-  \begin{itemize}
-    \item \textbf{Routh-Hurwitz} $det(A)>0$ shows stability 
-    \item \textbf{nullclines} indicate direction changes of the vector field
-    \item \textbf{Grievances:} inspite of good will, in the case that economic dampening does not outweigh spending $\det{A} <0$ positive feedback loop ensues. (Arms race)
-\end{itemize}
+The main takeaway from our short qualitative analysis is, in spite of good will, in the case that economic dampening does not outweigh spending $\det{A} <0$, the system of two nations becomes unstable and an arms race ensues.
 \section{3 Nations}
     \begin{equation}\label{eq:nation}
     \begin{bmatrix}
@@ -152,19 +140,16 @@ The initial value problem for the Richardson model is given by
   \[ \begin{bmatrix}x(0)&y(0)&z(0)\end{bmatrix}^T=\begin{bmatrix}x_0 & y_0 & z_0\end{bmatrix}^T
 \]
     \begin{itemize}
-      \item $m$,$n$, as in the previous model \autoref{eq:richardson}
-      \item $a_i$ spending rate of nation of nation A on nation B and C. Defined similarly for nations B and C
-      \item $p$ economic decay of nation 3
+      \item $m$,$n$, as in the previous model \autoref{eq:richardson}. $p$ is the economic decay of nation C
+      \item $a_i$ spending rate of nation of nation A on nation B and C. Defined similarly for nations B and C.
       \item $g_i\in\R$ is the goodwill of nation $i$
     \end{itemize}
 
-\subsection{Phase Plane Analysis}
-  The coordinate transformation to $p^\star$ is of the same form as the 2D case. Thus, we can analyze the character of $A$, and employ the 3D Routh-Hurwitz criteria to judge the solutions. The 3D Routh-Hurwitz conditions are\cite{Li2018}
 \subsubsection{3D Routh-Hurwitz}
   \begin{equation}
     \text{Tr }A<0,\quad \det{A}<0,\quad\Lambda\text{Tr }A-\det{A} <0
   \end{equation}
-  where $\Lambda$ is the sum of the $2\times 2$ principal minors of $A$.
+  where $\Lambda$ is the sum of the $2\times 2$ principal minors of $A$ \cite{Li2018}.
   \begin{equation}
     \Lambda = \begin{vmatrix}-n& b_3\\
 	       c_2 & -p\end{vmatrix}+\begin{vmatrix}-m & a_3\\ c_1 & -p\end{vmatrix} + \begin{vmatrix}-m & a_2 \\ b_1 & -n\end{vmatrix}
@@ -180,7 +165,13 @@ The initial value problem for the Richardson model is given by
 	       c_2 & -p\end{vmatrix}-a_2\begin{vmatrix}b_1 & b_3\\ c_1 & -p\end{vmatrix}+ a_3\begin{vmatrix}b_1 & -n \\ c_1 & c_2\end{vmatrix}\\
 		   &= -mnp +mb_3 c_2 + pa_1 b_2 + a_2 b_3 c_1 + a_3 b_1 c_2 + n a_3 c_ 2
     \end{align*}
+  We can see that the only negative contribution to the determinant comes from the combined economic damping term 
+  \[-mnp\]
+  whereas, the more nations are spending on one another, the more the determinant is pushed toward positivity (instability).
+
+
 \section{Richardson 3D: Scenarios}
+\subsection{Phase Plane Analysis}
 \subsection{Richardson 3D: Peaceful times? Equilibrium at Origin}
     \begin{figure}
       \centering
@@ -227,18 +218,6 @@ The initial value problem for the Richardson model is given by
       \item \textbf{Scenario 2:} Nation A and B are weaker nations who are allies. They're spending on the stronger nation C escalates to an arms race.
       \item \textbf{Scenario 3:} Nation C is antagonistic and nations B and C are peaceful. Nation A gets offended by nation C and starts spending on nation C. In spite of the pacifist, neutral ally in nation B: an arms race ensues.
     \end{itemize}
-\section{Interpretation of the Results}
-
-\subsection{Interpretation}
-  We can see that the only negative contribution to the determinant comes from the combined economic damping term 
-  \[-mnp\]
-  whereas, the more nations are spending on one another, the more the determinant is pushed toward positivity (instability).
-  \subsection{Intepretation of the Damped Model}
-  \begin{itemize}
-    \item \textbf{Economic dampening:} $m,n$ provide economic dampening in proportion to a nations own spending. These terms provide stability to the system since 
-      \begin{equation}\label{eq:tr}\text{Tr }A = -m-n <0\end{equation}
-    \item \textbf{Drift Term:} $r$ and $s$ determine how far the equilibrium $p^\star$ will be from $(0,0)$.
-  \end{itemize}
 
 \section{Discusssion}
 \section{Future Work}
@@ -497,13 +476,13 @@ respectively. In the first case, $a>0$ implies $y=0$ for points on the $x$-nullc
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\textwidth]{../figures/model_1_curves.png}
-  \caption{Phase Portrait for Mutual Fear model}
-  \label{phase1}
+  \caption{Phase Portrait for Mutual Fear model. Hyperbolic Trajectories}
+  \label{fig:phase1}
 \end{figure}
 Source code for the numerical verification can be found \href{https://github.com/alexanderneva/math_572_project/blob/main/hyperbola.m}{here}.
-\section{Solving the Richardson Model}
+\section{Solving the Richardson Model}\label{sec:solverich}
 \subsection{Equilibrium, Nullclines and Stability}
-From the Richardson model, \autoref{richardson}, we have the matrix
+From the Richardson model, \autoref{eq:richardson}, we have the matrix
 \begin{equation*}
   R:=\begin{bmatrix}
     -m & a\\
@@ -512,26 +491,26 @@ From the Richardson model, \autoref{richardson}, we have the matrix
 \end{equation*}
 If $\det{R}\neq0,$ we have 
 \[
-  R^{-1}=\frac{1}{ab-mb}\begin{bmatrix}n & a\\ b & m\end{bmatrix}
+  R^{-1}=\frac{1}{ab-mn}\begin{bmatrix}n & a\\ b & m\end{bmatrix}
 \]We look for solution $(x^\star,y^\star)$ satisfying
-\begin{align}\label{qstar}
+\begin{align}\label{eq:qstar}
   \begin{bmatrix}0 \\ 0\end{bmatrix}&=\begin{bmatrix}
     -m & a\\
     b & -n\\
-    \end{bmatrix}\begin{bmatrix}x^\star\\y^\star\end{bmatrix}+\begin{bmatrix}r\\s\end{bmatrix} \\
-    \iff \begin{bmatrix}x^\star \\ y^\star\end{bmatrix}&= -R^{-1}\begin{bmatrix}r\\s\end{bmatrix}\\
-					   &=\frac{1}{mn-ab}\begin{bmatrix}nr+as \\ br+ms\end{bmatrix}
+    \end{bmatrix}\begin{bmatrix}x^\star\\y^\star\end{bmatrix}+\begin{bmatrix}g_1\\g_2\end{bmatrix} \\
+    \iff \begin{bmatrix}x^\star \\ y^\star\end{bmatrix}&= -R^{-1}\begin{bmatrix}g_1\\g_2\end{bmatrix}\\
+					   &=\frac{1}{mn-ab}\begin{bmatrix}ng_1+ag_2 \\ bg_1+mg_2\end{bmatrix}
 \end{align}
 If we assume $R$ is invertible, which will be the case so long as we still let $a,b>0$ and $mn\neq ab$, we have the equilibrium point
 \begin{equation*}
-  \left(x^\star,y^\star\right)=\left(\frac{nr+as}{mn-ab},\frac{br+ms}{mn-ab}\right)
+  \left(x^\star,y^\star\right)=\left(\frac{ng_1+ag_2}{mn-ab},\frac{bg_1+mg_2}{mn-ab}\right)
 \end{equation*}
 \subsection{Coordinate Shift}
     \begin{align*}
       \tilde{v}^{\prime}=v^\prime
-			&= Av+w\\
-			&= A(\tilde{v}+p^\star)+w\\
-			&= A\tilde{v}-AA^{-1}w+w\\
+			&= Av+g\\
+			&= A(\tilde{v}+p^\star)+g\\
+			&= A\tilde{v}-AA^{-1}g+g\\
 			&= A\tilde{v}
     \end{align*}
     with initial conditions
@@ -570,27 +549,21 @@ The $x$- and $y$- nullclines for the damped model are given by solving the syste
     x &= \frac{a}{m}y + \frac{r}{m}\\
     y &= \frac{b}{n}x + \frac{s}{n}
   \end{align*}
-\subsection{Plotting}
+  \section{Numerical Codes}\label{sec:codes}
+  The numerical codes for generating the figures are provided below. Parameters for the matrix can be set at the top of each file. The simulations can be run in \href{octave.org}{GNU Octave} or \href{https://www.mathworks.com/products/matlab.html}{MATLAB} although the latter may provide some fuss about \texttt{print} and \texttt{endfor}.
+  \lstinputlisting[
+    caption={GNU Octave script for the Mutual Fear model (\texttt{hyperbola.m}).},
+    label={lst:hyperbola}
+]{../hyperbola.m}
 
-\begin{figure}[h]
-  \centering
-  \includegraphics[height=0.7\textheight,width=\textwidth]{../figures/richardson_curves_1_1.png}
-  \label{phase3}
-\end{figure}
+\lstinputlisting[
+    caption={GNU Octave script for the 2D Richardson model (\texttt{richardson.m}).},
+    label={lst:richardson2d}
+]{../richardson.m}
 
-\subsection{Nation B Good Will}
- $r>0,s<0$
-\begin{figure}[h]
-  \centering
-  \includegraphics[height=0.9\textheight,width=\textwidth]{../figures/richardson_curves_1_-1.png}
-  \label{phase4}
-\end{figure}
+\lstinputlisting[
+    caption={GNU Octave script for the 3D Richardson model (\texttt{richardson\_3.m}).},
+    label={lst:richardson3d}
+]{../richardson_3.m}
 
-\subsection{Common Good Will }
-$r,s<0$
-\begin{figure}[h]
-  \centering
-  \includegraphics[height=0.9\textheight,width=\textwidth]{../figures/richardson_curves_-1_-1.5.png}
-  \label{phase5}
-\end{figure}
 \end{document}
