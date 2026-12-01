@@ -2,10 +2,10 @@ a = 3;
 b = 3;
 m = 5;
 n = 5;
-r=1;
-s=-1;
+g_1=-1;
+g_2=-1.5;
 A = [-m, a; b, -n];
-q = [r;s];
+q = [g_1;g_2];
 x_star = -inv(A)*q;
 sys = @(A,q,v) A*v+q;
 [vecs, lambda] = eig(A);
@@ -13,8 +13,6 @@ point = linspace(0,2*pi,32);
 point(end)=[];
 ini = [cos(point(:))+x_star(1),sin(point(:))+x_star(2)];
 [X,Y] = meshgrid(linspace(-1,1,20));
-%X = X-x_star(1);
-%Y = Y-x_star(2);
 U = A(1,1)*X + A(1,2)*Y+q(1);
 V = A(2,1)*X + A(2,2)*Y+q(2);
 L = hypot(U,V);
@@ -55,7 +53,10 @@ eq=plot(x_star(1),x_star(2),'o','MarkerSize',10,
 'MarkerFaceColor','r','DisplayName',
 sprintf('Equilibrium (%g, %g)',x_star(1),x_star(2)));
 hold off;
-title(sprintf("Relational spending, m=%g n=%g a=%g, b=%g \n r=%g s=%g Det(A) = %g ",m,n,a,b,r,s,det(A)));
+title(...
+sprintf(...
+"Relational spending, m=%g n=%g a=%g, b=%g \n g_1=%g g_2=%g Det(A) = %g ",...
+m,n,a,b,g_1,g_2,det(A)));
 xlabel("Nation A");
 ylabel("Nation B");
 xlim([-1,1]);
@@ -68,7 +69,7 @@ b = 5;
 m = 3;
 n = 3;
 A = [-m, a; b, -n];
-q = [r;s];
+q = [g_1;g_2];
 x_star = -inv(A)*q;
 sys = @(A,q,v) A*v+q;
 [vecs, lambda] = eig(A);
@@ -111,13 +112,17 @@ NY=plot(t,Y_N,'g','DisplayName','y-nullcline','LineWidth',1.2);
 eq=plot(x_star(1),x_star(2),'o','MarkerSize',10,
 'MarkerFaceColor','r','DisplayName',
 sprintf('Equilibrium (%g, %g)',x_star(1),x_star(2)));
-title(sprintf("Relational spending, m=%g n=%g a=%g, b=%g \n r=%g, s=%g, Det(A) = %g ",m,n,a,b,r,s,det(A)));
+title(...
+sprintf(...
+"Relational spending, m=%g n=%g a=%g, b=%g \n g_1=%g, g_2=%g, Det(A) = %g ",...
+m,n,a,b,g_1,g_2,det(A)));
 xlabel("Nation A");
 ylabel("Nation B");
 xlim([-1,1]);
 ylim([-1,1]);
 legend([eq,l1,l2,NX,NY],'Location','northwest');
-print(sprintf('figures/richardson_curves_%g_%g.png',r,s), '-dpng', '-S1300,1300');
+print(sprintf('figures/richardson_curves_%g_%g.png',g_1,g_2), '-dpng',...
+'-S1300,1300');
 
 
 

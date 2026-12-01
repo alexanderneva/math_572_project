@@ -1,10 +1,10 @@
 m = 1; n=1; p=0.25;
 a_2 = 0; a_3 = 1; b_1 =0; b_3=0; c_1=1;c_2=1;
 A = [-m,b_1,c_1;a_2,-n,c_2; a_3,b_3,-p];
-r=1;
-s=-1;
-q=1;
-w = [r;s;q];
+g_1=1;
+g_2=-1;
+g_3=1;
+w = [g_1;g_2;g_3];
 x_star = -inv(A)*w;
 theta = linspace(0,2*pi,8);
 theta(end)=[];
@@ -40,6 +40,7 @@ l3 = x_star+vecs(:,3)*l;
 L3=plot3(l3(1,:),l3(2,:),l3(3,:),'k','DisplayName',...
 sprintf('Eigenvector (%g, %g, %g)',vecs(1,3),vecs(2,3),vecs(3,3)),...
 'LineWidth',1.2);
+%% nullplane codes
 %pl = @(x, y) (m / c_2) * x + (-a / c_2) * y + x_star(3);
 %ezsurf(@(x,y)[x+x_star(1),y+x_star(2),pl],[-1,1]);
 %pl = @(x,y) (-b/d_2)*x + (n/d_2)*y + x_star;
@@ -61,8 +62,9 @@ sprintf('Equilibrium (%g,%g,%g)',x_star(1),x_star(2),x_star(3)));
 %view(-32,-25);
 view(40,14);
 title(...
-sprintf("Relational spending, m=%g n=%g p=%g \n a_2=%g, a_3=%g \n b_1=%g b_3=%g c_1=%g c_2=%g \n r=%g s=%g q=%g Det(A) = %g",
-m,n,p,a_2,a_3,b_1,b_3,c_1,c_2,r,s,q,det(A)));
+sprintf(...
+"Relational spending,m=%g n=%g p=%g \n a_2=%g, a_3=%g \n b_1=%g b_3=%g c_1=%g c_2=%g \n g_1=%g g_2=%g g_3=%g Det(A) = %g",
+m,n,p,a_2,a_3,b_1,b_3,c_1,c_2,g_1,g_2,g_3,det(A)));
 xlabel("Nation A");
 ylabel("Nation B");
 zlabel("Nation C");

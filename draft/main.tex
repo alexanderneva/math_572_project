@@ -74,39 +74,43 @@ The process for finding $p^\star$ is shown in \autoref{sec:solverich}. This proc
     -m & a \\
     b & -n \end{bmatrix}
   \]
-  For characteristic polynomial $p(\lambda)$, recall the 2D Routh-Hurwitz conditions \cite[Chap. 3]{MoghadasJaberiDouraki2019}. That is, $A$ defines a stable system if in
+For the characteristic polynomial $p(\lambda)$
   \[
     p(\lambda)=\lambda^2-(\text{Tr }A)\lambda+\det{A}
   \]
-  $\text{Tr }A < 0$ and $\det{A}>0$.
-  Since the $\text{Tr }A<0$ (\autoref{eq:tr}), the character of our solutions can be seen from the determinant of our matrix $A$.
+  Citing \cite[Chap. 3]{MoghadasJaberiDouraki2019}, the 2D Routh-Hurwitz conditions are \begin{equation}\label{eq:routh2d}\text{Tr }A < 0,\qquad\det{A}>0.\end{equation}
+  Since the $\text{Tr }A<0$ (\autoref{eq:tr}), how our solutions will behave can be seen from the determinant of the system matrix $A$.
   \subsection{Intepretation of the Damped Model}
-$m,n$ provide economic dampening in proportion to a nations own spending. These terms provide stability to the system since 
+$m,n$ provide economic dampening in proportion to a nation's own spending. These terms provide stability to the system since 
 \begin{equation}\label{eq:tr}\text{Tr }A = -m-n <0\end{equation}. $g_1$ and $g_2$ determine how far the equilibrium $p^\star$ will be from $(0,0)$. If we want to discourage runaway military spending, we would look to scenarios where we can say nation A and nation B have mutual good will \cite[Chap. 2, p. 16]{richardson1960arms} or no \emph{grievances} toward one another. Mathematically, we can represent this is $g_i<0$.
 \subsection{Plotting}
 
 \subsubsection{Mutual Grievances}
-In \href{https://octave.org/}{GNU Octave}, we have numerically simulated some scenarios to demonstrate some the qualitative behaviour of the damped 2 nation model. The value input to the system are given in the titles of the plots. We simply solved the system using \texttt{ode45} for initial conditions evenly spaced on a circle around the origin. Numerical codes are provided in \autoref{sec:codes}.
+In \href{https://octave.org/}{GNU Octave}, we have numerically simulated some scenarios to demonstrate some of the qualitative behaviour of the damped 2 nation model. The value input to the system are given in the titles of the plots. We simply solved the system using \texttt{ode45} for initial conditions evenly spaced on a circle around the origin. Numerical codes are provided in \autoref{sec:codes}. Note how the equilibrium jumps between quadrant 1 and quadrant 2 depending on the sign of the determinant of the system matrix $A$.
 \begin{figure}[h]
   \centering
   \includegraphics[height=0.7\textheight,width=\textwidth]{../figures/richardson_curves_1_1.png}
   \label{fig:phase3}
+  \caption{Mutual Grievances $g_1,g_2>0$}
 \end{figure}
 
 \subsubsection{Nation B Good Will}
- $r>0,s<0$
+ $g_1>0,g_2<0$
+ In this scenario, nation A harbors ill will whereas nation B does not. We can see that the equilibrium point for nation B is negative, indicating that they will tend to leave the first quadrant first, to stop spending on arms.
 \begin{figure}[h]
   \centering
-  \includegraphics[height=0.9\textheight,width=\textwidth]{../figures/richardson_curves_1_-1.png}
+  \includegraphics[height=0.7\textheight,width=\textwidth]{../figures/richardson_curves_1_-1.5.png}
   \label{fig:phase4}
+  \caption{Nation A: Good will: $g_1>0$, Nation B: Grievance: $g_2<0$}
 \end{figure}
 
 \subsubsection{Common Good Will }
-$r,s<0$
+$g_1,g_2<0$ As seen here, both nations have good will. If an arms race does ensue, it will move out of the first quadrant faster since the equilibrium is in the third quadrant pulling it away.
 \begin{figure}[h]
   \centering
-  \includegraphics[height=0.9\textheight,width=\textwidth]{../figures/richardson_curves_-1_-1.5.png}
+  \includegraphics[height=0.6\textheight,width=\textwidth]{../figures/richardson_curves_-1_-1.5.png}
   \label{fig:phase5}
+  \caption{Nation A and B Good will $g_1,g_2<0$}
 \end{figure}
 %\begin{block}{Interpretation of Determinant}
 %\begin{align*}
@@ -124,6 +128,7 @@ $r,s<0$
 
 The main takeaway from our short qualitative analysis is, in spite of good will, in the case that economic dampening does not outweigh spending $\det{A} <0$, the system of two nations becomes unstable and an arms race ensues.
 \section{3 Nations}
+We now expand the model to include a third nation C. The system then becomes three dimensional. The model is as follows
     \begin{equation}\label{eq:nation}
     \begin{bmatrix}
       x^\prime \\ y^\prime \\ z^\prime
@@ -141,20 +146,27 @@ The main takeaway from our short qualitative analysis is, in spite of good will,
 \]
     \begin{itemize}
       \item $m$,$n$, as in the previous model \autoref{eq:richardson}. $p$ is the economic decay of nation C
-      \item $a_i$ spending rate of nation of nation A on nation B and C. Defined similarly for nations B and C.
+      \item $a_i$ spending rate of nation A on nation B and C. Defined similarly for nations B and C.
       \item $g_i\in\R$ is the goodwill of nation $i$
     \end{itemize}
+    The coordinate shift follows the same steps as \autoref{sec:solverich}.
 
-\subsubsection{3D Routh-Hurwitz}
-  \begin{equation}
+\subsection{3D Routh-Hurwitz}
+In order to analyze the 3 nation system, we deploy the three dimensional Routh-Hurwitz conditions \cite{Li2018}.
+\begin{equation}\label{eq:routh3d}
     \text{Tr }A<0,\quad \det{A}<0,\quad\Lambda\text{Tr }A-\det{A} <0
   \end{equation}
-  where $\Lambda$ is the sum of the $2\times 2$ principal minors of $A$ \cite{Li2018}.
-  \begin{equation}
-    \Lambda = \begin{vmatrix}-n& b_3\\
-	       c_2 & -p\end{vmatrix}+\begin{vmatrix}-m & a_3\\ c_1 & -p\end{vmatrix} + \begin{vmatrix}-m & a_2 \\ b_1 & -n\end{vmatrix}
-  \end{equation}
-  Expanding along row 1, we have
+  where $\Lambda$ is the sum of the $2\times 2$ principal minors of $A$.
+  As before, we get $\text{Tr }A<0$ for free by the design of our system. It is noteworthy as well that the $\Lambda$ is comprised of the sub races between the three nations. If all three nations are in stable 2D sub races $0>$, $\Lambda > 0$. If $\det{A}<0$ itself, the third condition
+  \begin{align*} 
+    \Lambda 
+	    &=    \begin{vmatrix}-n& b_3\\
+	       c_2 & -p\end{vmatrix}+\begin{vmatrix}-m & a_3\\ c_1 & -p\end{vmatrix} + \begin{vmatrix}-m & a_2 \\ b_1 & -n\end{vmatrix}\\
+	    &:= \Delta_{23} + \Delta_{13}+ \Delta_{12}\\
+  \end{align*}
+  These $\Delta_{ij}$ are the leading principal minors of the matrix $A$ as well as the sub-races between nations $i$ and $j$. 
+  
+  We calculate the determinant of $A$. Expanding along row 1, we have 
     \begin{align*}
       \det{A}&=\begin{vmatrix}
       -m & a_{2} & a_{3} \\
@@ -163,29 +175,65 @@ The main takeaway from our short qualitative analysis is, in spite of good will,
       \end{vmatrix}\\
 	     &= -m\begin{vmatrix}-n& b_3\\
 	       c_2 & -p\end{vmatrix}-a_2\begin{vmatrix}b_1 & b_3\\ c_1 & -p\end{vmatrix}+ a_3\begin{vmatrix}b_1 & -n \\ c_1 & c_2\end{vmatrix}\\
-		   &= -mnp +mb_3 c_2 + pa_1 b_2 + a_2 b_3 c_1 + a_3 b_1 c_2 + n a_3 c_ 2
+		   &= -mnp +mb_3 c_2 + n a_3 c_ 1+pa_2 b_1 + a_2 b_3 c_1 + a_3 b_1 c_2
     \end{align*}
   We can see that the only negative contribution to the determinant comes from the combined economic damping term 
   \[-mnp\]
-  whereas, the more nations are spending on one another, the more the determinant is pushed toward positivity (instability).
+  whereas, the more nations are spending on one another, the more the determinant is pushed toward positivity. As seen in \autoref{eq:routh3d}, nations at arms contribute to the instability of the system.
+  What is different from the 2D case, is the impact that the third nation can have. Indeed, there are new confounding terms
+  \[a_2b_3c_1,\qquad a_3b_1c_2\]
+  which contribute also to the instability.
+However, if a nation decides to drop out of one or both of the races, through insufficient funds or some other means, a significant drop in contribution to the positivity of the determinant is observed. 
 
+For example, we can set the coefficients of nation C, $c_1=c_2=0$. Let $A_{\bar{c}}$ denote this matrix. We then have
+  \[
+    \det{A_{\bar{c}}} = -mnp + pa_2 b_1 =-p\begin{vmatrix} -m & a_2 \\ b_1 & -n\end{vmatrix}=-p\Delta_{12}.
+  \]
+  This shows that the stability of the system then depends only on the race between nations A and B.   When the race between A and B is stable $(\Delta_{12}>0)$, $A_{\bar{c}}<0$, satisfying the second condition of \autoref{eq:routh3d}. Additionally, we have 
+  \begin{align*}
+    \Delta_{23} &= \begin{vmatrix} -n & a_3 \\ c_1 & -p
+    \end{vmatrix}=\begin{vmatrix} -n & a_3 \\ 0 & -p
+    \end{vmatrix}= np\\
+      \Delta_{13} & = \begin{vmatrix} -m & b_3 \\ c_2 & -p \end{vmatrix}= \begin{vmatrix} -m & b_3 \\ 0 & -p
+    \end{vmatrix} = mp\\
+  \end{align*}
+  these $\Delta_{ij}$ terms are purely positive. In terms of stability, the model becomes blind to what nations A and B are spending on nation C.
+  The form of the third condition is
 
-\section{Richardson 3D: Scenarios}
-\subsection{Phase Plane Analysis}
+  \begin{align*}
+    \Lambda\text{Tr }A-\det{A_{\bar{c}}} &=\left(\Delta_{23}+\Delta_{13}+\Delta_{12}\right)\text{Tr} A +p\Delta_{12}\\
+					 &= (p+\text{Tr }A)\Delta_{12} + \text{Tr }A(\Delta_{23}+\Delta_{13})\\
+					 &= -(-p+m+n+p)\Delta_{12} - (m+n+p)(mp+np)\\
+					 &= -(m+n)\left[\Delta_{12}+p(m+n+p)\right]
+  \end{align*}
+  Thus, if the arms race between nation A and B is stable in the 2D Routh-Hurwitz sense of \autoref{eq:routh2d} $(\Delta_{12}>0)$, then $\Lambda\text{Tr }A-\det{A_{\bar{c}}}<0$.
+
+  What if nations A and B are in an arms race scenario $(\Delta_{12}<0)$ while nation C disarms? Then \[\det{A}_{\bar{c}}=-p\Delta_{12} >0\] and the 3D Routh-Hurwitz condition of \autoref{eq:routh3d} is already violated. Under the model logic, the arms race that A and B are already embroiled is not influenced by the disarmement of nation C.
+
+    Reasoning further, we could assume that C dropping out makes their economic dampening factor $p$ negligible. Assuming this, we fully recover the 2D scenario for nation A and B because $A_{\bar{c}}$ is simply
+    \[    \begin{bmatrix}\Delta_{12}&0\\
+    0 & 0 & 0\end{bmatrix}\]
+\section{Richardson 3D: Toy Scenarios}
 \subsection{Richardson 3D: Peaceful times? Equilibrium at Origin}
+\autoref{fig:peace}
     \begin{figure}
       \centering
       \includegraphics[height=0.9\textheight,width=\textwidth,keepaspectratio]{../figures/richardson_3D_0_0_0.png}
+      \caption{Peaceful Times}
+      \label{fig:peace}
     \end{figure}
       \begin{itemize}
-	\item Strong Nation A $m=1$, weaker Nations B and C
+	\item Strong Nation C $p=2$, weaker Nations B and A $m=n=1$
 	\item Nations B and C are twice as weak but $b_3=1$ and $c_2=1$: they are stocking up weapons on eachother
 	\item \textbf{Takeaway: } Nation A's lower spending and economic strength, de-escalate the arms race between Nation B and C (\textbf{stable})
       \end{itemize}
 \subsection{Richardson 3D: Allies?}
+\autoref{fig:allies}
     \begin{figure}
       \centering
       \includegraphics[height=0.9\textheight,width=\textwidth,keepaspectratio]{../figures/richardson_0.5_3D_0_0_0.png}
+      \caption{Figure}
+      \label{fig:allies}
     \end{figure}
       \begin{itemize}
 	\item Nation A and B are allies: $a_2=0$ and $b_1=0$. Nation C is stronger than both of them $p>m,n$. 
@@ -197,7 +245,7 @@ The main takeaway from our short qualitative analysis is, in spite of good will,
       \includegraphics[height=0.9\textheight,width=\textwidth,keepaspectratio]{../figures/richardson_0.25_3D_-1_-1_1.png}
     \end{figure}
       \begin{itemize}
-	\item Nations A and B are the same strength $m=n$. They are pacifists. $a_2=a_3=b_1=b_3=0$. They have a disposition of good will $r=s=-1$.
+	\item Nations A and B are the same strength $m=n$. They are pacifists. $a_2=a_3=b_1=b_3=0$. They have a disposition of good will $g_1=g_2=-1$.
 	\item Nation C is four times as strong as them. $p=\frac{1}{4}$. They have beef $q=1$. They are also spending money on both of the pacifist nations.
       \end{itemize}
 \subsection{Richardson 3D: Offended!} 
@@ -206,7 +254,7 @@ The main takeaway from our short qualitative analysis is, in spite of good will,
       \includegraphics[height=0.9\textheight,width=\textwidth,keepaspectratio]{../figures/richardson_1_0.25_3D_-1_-1_1.png}
     \end{figure}
       \begin{itemize}
-	\item Nation C ticks off nation A. Their disposition flips from $r=-1$ to $r=1$ (aggrieved). 
+	\item Nation C ticks off nation A. Their disposition flips from $g_1=-1$ to $g_2=1$ (aggrieved). 
 	\item They take the bait and start spending on nation C $a_3=1$.
 	\item An arms race ensues! ($\textbf{unstable}$)
       \end{itemize}
@@ -239,7 +287,7 @@ The main takeaway from our short qualitative analysis is, in spite of good will,
 
 \appendix
 \section{Solving Mutual Fear}\label{sec:mutual}
-Following \cite[Chap. 7~]{boyce2013elementary} to solve \ref{model1} we look for a fundamental solution set given by the eigenvectors of the matrix 
+Following \cite[Chap. 7~]{boyce2013elementary} to solve \ref{eq:model1} we look for a fundamental solution set given by the eigenvectors of the matrix 
 \begin{equation}
   A := \begin{bmatrix}
     0 & a \\
@@ -257,17 +305,17 @@ Setting $p=0$ and solving for $\lambda$ yields
 \end{align}
 These will be real valued when $\text{sign}(a)=\text{sign}(b)$ and a $\C$-conjugate pair otherwise. The eigenvector $e_+$ comes from
 \begin{align*}
-  M-\lambda_+ I &= 
+  A-\lambda_+ I &= 
     \begin{bmatrix}
       -\sqrt{ab} & a \\
       b  & -\sqrt{ab}
     \end{bmatrix} & \\
    &= \begin{bmatrix}-\sqrt{ab}&a\\0&0\end{bmatrix} & \left(\frac{b}{\sqrt{ab}}R_1 \to R_2\right)\\
 \end{align*}
-Hence, $v_1 = \left(\sqrt{\frac{a}{b}},1\right)$ is an eigenvector for matrix $M$. Similarly, we can find $v_2 = \left(1,-\sqrt{\frac{b}{a}}\right)$. We normalize $v_1$ and $v_2$ before defining our transformation matrix.
+Hence, $v_1 = \left(\sqrt{\frac{a}{b}},1\right)$ is an eigenvector for matrix $A$. Similarly, we can find $v_2 = \left(1,-\sqrt{\frac{b}{a}}\right)$. We normalize $v_1$ and $v_2$ before defining our transformation matrix.
 \begin{align*}
   \xi_1:=v_1/||v_1||=\sqrt{\frac{a+b}{b}}^{-1}\left(\sqrt{\frac{a}{b}},1\right)=\left(\sqrt{\frac{a}{a+b}},\sqrt{\frac{b}{a+b}}\right)\\
-  \xi_2:=v_2/||v_2||=\sqrt{\frac{a+b}{a}}^{-1}\left(\sqrt{1,-\frac{b}{a}}\right)=\left(\sqrt{\frac{a}{a+b}},-\sqrt{\frac{b}{a+b}}\right)\\
+\xi_2:=v_2/||v_2||=\sqrt{\frac{a+b}{a}}^{-1}\left(1,-\sqrt{\frac{b}{a}}\right)=\left(\sqrt{\frac{a}{a+b}},-\sqrt{\frac{b}{a+b}}\right)\\
 \end{align*}
 Let $P$ denote the transformation matrix
 \begin{equation*}
@@ -351,7 +399,7 @@ The Wronskian of these vectors is
 	e^{\sqrt{ab}t}\sqrt{\frac{b}{a+b}} & -e^{-\sqrt{ab}t}\sqrt{\frac{b}{a+b}}
       \end{vmatrix}\\
       & = \frac{-2\sqrt{ab}}{a+b}\neq 0\quad\text{If }a>0,b>0.
-\end{align*}A general solution for the IVP \ref{model1} is 
+\end{align*}A general solution for the IVP \ref{eq:model1} is 
 \begin{equation}
   \phi(t) = c_1e^{\sqrt{ab}t}v_1 + c_2 e^{-\sqrt{ab}t}v_2,\quad c_1,c_2 \in \R
 \end{equation}
@@ -419,7 +467,7 @@ It remains for us to check that $\phi(t)$ satisfies the quadratic form.
   \phi(t)^TB\phi(t)&= 
     (u_0e^{\sqrt{ab}t}\xi_1+v_0e^{-\sqrt{ab}t}\xi_2)^TB
     (u_0e^{\sqrt{ab}t}\xi_1+v_0e^{-\sqrt{ab}t}\xi_2)\\
-		   &= u_0^2e^{2\sqrt{ab}t}\xi_1^T B\xi_1+v_0^2e^{2\sqrt{ab}t}\xi_2^TB\xi_2 + u_0v_0(\xi_1^T B \xi_2 + \xi_2^T B \xi_1)\\\\
+		   &= u_0^2e^{2\sqrt{ab}t}\xi_1^T B\xi_1+v_0^2e^{-2\sqrt{ab}t}\xi_2^TB\xi_2 + u_0v_0(\xi_1^T B \xi_2 + \xi_2^T B \xi_1)\\\\
   \xi_1^T B\xi_1 &= \begin{bmatrix}\sqrt{\frac{a}{a+b}}&\sqrt{\frac{b}{a+b}}\end{bmatrix}^T\begin{bmatrix}-b & 0\\
     0 & a\end{bmatrix}\begin{bmatrix}\sqrt{\frac{a}{a+b}} & \sqrt{\frac{b}{a+b}}\end{bmatrix}\\
       &= \begin{bmatrix}\sqrt{\frac{a}{a+b}} & \sqrt{\frac{b}{a+b}}\end{bmatrix}^T\begin{bmatrix}-b\sqrt{\frac{a}{a+b}} & a\sqrt{\frac{b}{a+b}}\end{bmatrix}\\
@@ -445,7 +493,7 @@ from \autoref{initial1}, we can calculate
 		   &= ay_0^2-bx_0^2
 \end{align*}
 \subsection{Plotting}
-The phase portrait for the mutual fear model is depicted in \autoref{phase1}. We have stability lines for the hyperbola determined by the eigenvectors of respective slope
+The phase portrait for the mutual fear model is depicted in \autoref{fig:phase1}. We have stability lines for the hyperbola determined by the eigenvectors of respective slope
 \begin{align*}
   \frac{\xi_{1_y}}{\xi_{1_x}}&=\frac{\sqrt{\frac{b}{a+b}}}{\sqrt{\frac{a}{a+b}}}=\sqrt{\frac{b}{a}}\\
   \frac{\xi_{2_y}}{\xi_{2_x}}&=\frac{-\sqrt{\frac{b}{a+b}}}{\sqrt{\frac{a}{a+b}}}=-\sqrt{\frac{b}{a}}\\.
