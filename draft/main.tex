@@ -214,19 +214,17 @@ For example, we can set the coefficients of nation C, $c_1=c_2=0$. Let $A_{\bar{
     \[    \begin{bmatrix}\Delta_{12}&0\\
     0 & 0 & 0\end{bmatrix}\]
 \section{Richardson 3D: Toy Scenarios}
+What follows are some toy scenarios to which the 3 nation Richardson model can be applied. The first scenario ignores the drift term $g$. The subsequent scenarios incorporate the drift term.
 \subsection{Richardson 3D: Peaceful times? Equilibrium at Origin}
-\autoref{fig:peace}
+The purpose of this scenario shown in \autoref{fig:peace} is to depict a stable solution. Nations A and B are twice as strong as nation C, in terms of economic dampening $m=n=1,~p=1$.
+
+	\textbf{Takeaway: } Nation A's lower spending and economic strength, de-escalate the arms race between Nation B and C (\textbf{stable})
     \begin{figure}
       \centering
       \includegraphics[height=0.9\textheight,width=\textwidth,keepaspectratio]{../figures/richardson_3D_0_0_0.png}
       \caption{Peaceful Times}
       \label{fig:peace}
     \end{figure}
-      \begin{itemize}
-	\item Strong Nation C $p=2$, weaker Nations B and A $m=n=1$
-	\item Nations B and C are twice as weak but $b_3=1$ and $c_2=1$: they are stocking up weapons on eachother
-	\item \textbf{Takeaway: } Nation A's lower spending and economic strength, de-escalate the arms race between Nation B and C (\textbf{stable})
-      \end{itemize}
 \subsection{Richardson 3D: Allies?}
 \autoref{fig:allies}
     \begin{figure}
@@ -319,7 +317,7 @@ Hence, $v_1 = \left(\sqrt{\frac{a}{b}},1\right)$ is an eigenvector for matrix $A
 \end{align*}
 Let $P$ denote the transformation matrix
 \begin{equation*}
-  P:=\begin{bmatrix}x_1\\x_2\end{bmatrix}=\begin{bmatrix}\sqrt{\frac{a}{a+b}} & \sqrt{\frac{a}{a+b}}\\
+  P:=\begin{bmatrix}\xi_1\\ \xi_2\end{bmatrix}=\begin{bmatrix}\sqrt{\frac{a}{a+b}} & \sqrt{\frac{a}{a+b}}\\
   \sqrt{\frac{b}{a+b}} & -\sqrt{\frac{b}{a+b}}
 \end{bmatrix}
 \end{equation*}
@@ -590,12 +588,12 @@ The $x$- and $y$- nullclines for the damped model are given by solving the syste
   \begin{bmatrix}0 \\ 0\end{bmatrix}&=\begin{bmatrix}
     -m & a\\
     b & -n\\
-    \end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}+\begin{bmatrix}r\\s\end{bmatrix} \\
+    \end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}+\begin{bmatrix}g_1\\g_2\end{bmatrix} \\
   \end{align*}
   for $x$ in terms of $y$ and $y$ in terms of $x$ respectively. Rearranging gives
   \begin{align*}
-    x &= \frac{a}{m}y + \frac{r}{m}\\
-    y &= \frac{b}{n}x + \frac{s}{n}
+    x &= \frac{a}{m}y + \frac{g_1}{m}\\
+    y &= \frac{b}{n}x + \frac{g_2}{n}
   \end{align*}
   \section{Numerical Codes}\label{sec:codes}
   The numerical codes for generating the figures are provided below. Parameters for the matrix can be set at the top of each file. The simulations can be run in \href{octave.org}{GNU Octave} or \href{https://www.mathworks.com/products/matlab.html}{MATLAB} although the latter may provide some fuss about \texttt{print} and \texttt{endfor}.
