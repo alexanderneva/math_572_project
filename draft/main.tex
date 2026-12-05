@@ -1,6 +1,6 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage[colorlinks]{hyperref}
-\usepackage{listings,xcolor}
+\usepackage{listings,xcolor,float}
 \input{preamble.tex}
 \title{Math 572: 3 Scenarios for 3 Nations}
 \author{Alexander Shulhan}
@@ -80,16 +80,16 @@ For the characteristic polynomial $p(\lambda)$
   \]
   Citing \cite[Chap. 3]{MoghadasJaberiDouraki2019}, the 2D Routh-Hurwitz conditions are \begin{equation}\label{eq:routh2d}\text{Tr }A < 0,\qquad\det{A}>0.\end{equation}
   Since the $\text{Tr }A<0$ (\autoref{eq:tr}), how our solutions will behave can be seen from the determinant of the system matrix $A$.
-  \subsection{Intepretation of the Damped Model}
+  \subsection{Interpretation of the Damped Model}
 $m,n$ provide economic dampening in proportion to a nation's own spending. These terms provide stability to the system since 
 \begin{equation}\label{eq:tr}\text{Tr }A = -m-n <0\end{equation}. $g_1$ and $g_2$ determine how far the equilibrium $p^\star$ will be from $(0,0)$. If we want to discourage runaway military spending, we would look to scenarios where we can say nation A and nation B have mutual good will \cite[Chap. 2, p. 16]{richardson1960arms} or no \emph{grievances} toward one another. Mathematically, we can represent this is $g_i<0$.
 \subsection{Plotting}
 
 \subsubsection{Mutual Grievances}
-In \href{https://octave.org/}{GNU Octave}, we have numerically simulated some scenarios to demonstrate some of the qualitative behaviour of the damped 2 nation model. The value input to the system are given in the titles of the plots. We simply solved the system using \texttt{ode45} for initial conditions evenly spaced on a circle around the origin. Numerical codes are provided in \autoref{sec:codes}. Note how the equilibrium jumps between quadrant 1 and quadrant 2 depending on the sign of the determinant of the system matrix $A$.
-\begin{figure}[h]
+In \href{https://octave.org/}{GNU Octave}, we have numerically simulated some scenarios to demonstrate some of the qualitative behaviour of the damped 2 nation model. The values input to the system are given in the titles of the plots \autoref{fig:phase1,fig:phase3,fig:phase4,fig:phase5} We simply solved the system using \texttt{ode45} for initial conditions evenly spaced on a circle around the origin. Numerical codes are provided in \autoref{sec:codes}. Note how the equilibrium jumps between quadrant 1 and quadrant 2 depending on the sign of the determinant of the system matrix $A$.
+\begin{figure}[H]
   \centering
-  \includegraphics[height=0.7\textheight,width=\textwidth]{../figures/richardson_curves_1_1.png}
+  \includegraphics[height=0.5\textheight,width=\textwidth]{../figures/richardson_curves_1_1.png}
   \label{fig:phase3}
   \caption{Mutual Grievances $g_1,g_2>0$}
 \end{figure}
@@ -97,13 +97,13 @@ In \href{https://octave.org/}{GNU Octave}, we have numerically simulated some sc
 \subsubsection{Nation B Good Will}
  $g_1>0,g_2<0$
  In this scenario, nation A harbors ill will whereas nation B does not. We can see that the equilibrium point for nation B is negative, indicating that they will tend to leave the first quadrant first, to stop spending on arms.
-\begin{figure}[h]
+\begin{figure}[H]
   \centering
   \includegraphics[height=0.7\textheight,width=\textwidth]{../figures/richardson_curves_1_-1.5.png}
   \label{fig:phase4}
   \caption{Nation A: Good will: $g_1>0$, Nation B: Grievance: $g_2<0$}
 \end{figure}
-
+\newpage
 \subsubsection{Common Good Will }
 $g_1,g_2<0$ As seen here, both nations have good will. If an arms race does ensue, it will move out of the first quadrant faster since the equilibrium is in the third quadrant pulling it away.
 \begin{figure}[h]
@@ -157,14 +157,14 @@ In order to analyze the 3 nation system, we deploy the three dimensional Routh-H
     \text{Tr }A<0,\quad \det{A}<0,\quad\Lambda\text{Tr }A-\det{A} <0
   \end{equation}
   where $\Lambda$ is the sum of the $2\times 2$ principal minors of $A$.
-  As before, we get $\text{Tr }A<0$ for free by the design of our system. It is noteworthy as well that the $\Lambda$ is comprised of the sub races between the three nations. If all three nations are in stable 2D sub races $0>$, $\Lambda > 0$. If $\det{A}<0$ itself, the third condition
+  As before, we get $\text{Tr }A<0$ for free by the design of our system. It is noteworthy as well that the $\Lambda$ is comprised of the sub races between the three nations. If all three nations are in stable 2D sub races $\Delta_{ij}>0$, $\Lambda > 0$, the system is stable.
   \begin{align*} 
     \Lambda 
 	    &=    \begin{vmatrix}-n& b_3\\
 	       c_2 & -p\end{vmatrix}+\begin{vmatrix}-m & a_3\\ c_1 & -p\end{vmatrix} + \begin{vmatrix}-m & a_2 \\ b_1 & -n\end{vmatrix}\\
 	    &:= \Delta_{23} + \Delta_{13}+ \Delta_{12}\\
   \end{align*}
-  These $\Delta_{ij}$ are the leading principal minors of the matrix $A$ as well as the sub-races between nations $i$ and $j$. 
+  These $\Delta_{ij}$ are the $2\times 2$ principal minors of the matrix $A$ as well as the sub-races between nations $i$ and $j$. 
   
   We calculate the determinant of $A$. Expanding along row 1, we have 
     \begin{align*}
@@ -189,12 +189,12 @@ For example, we can set the coefficients of nation C, $c_1=c_2=0$. Let $A_{\bar{
   \[
     \det{A_{\bar{c}}} = -mnp + pa_2 b_1 =-p\begin{vmatrix} -m & a_2 \\ b_1 & -n\end{vmatrix}=-p\Delta_{12}.
   \]
-  This shows that the stability of the system then depends only on the race between nations A and B.   When the race between A and B is stable $(\Delta_{12}>0)$, $A_{\bar{c}}<0$, satisfying the second condition of \autoref{eq:routh3d}. Additionally, we have 
+  This shows that the stability of the system then depends only on the race between nations A and B.   When the race between A and B is stable $(\Delta_{12}>0)$, $\det{A_{\bar{c}}}<0$, satisfying the second condition of \autoref{eq:routh3d}. Additionally, we have 
   \begin{align*}
-    \Delta_{23} &= \begin{vmatrix} -n & a_3 \\ c_1 & -p
+    \Delta_{23} &= \begin{vmatrix} -n & c_2 \\ b_3 & -p
     \end{vmatrix}=\begin{vmatrix} -n & a_3 \\ 0 & -p
     \end{vmatrix}= np\\
-      \Delta_{13} & = \begin{vmatrix} -m & b_3 \\ c_2 & -p \end{vmatrix}= \begin{vmatrix} -m & b_3 \\ 0 & -p
+      \Delta_{13} & = \begin{vmatrix} -m & b_3 \\ a_3 & -p \end{vmatrix}= \begin{vmatrix} -m & c_1 \\ 0 & -p
     \end{vmatrix} = mp\\
   \end{align*}
   these $\Delta_{ij}$ terms are purely positive. In terms of stability, the model becomes blind to what nations A and B are spending on nation C.
@@ -208,65 +208,66 @@ For example, we can set the coefficients of nation C, $c_1=c_2=0$. Let $A_{\bar{
   \end{align*}
   Thus, if the arms race between nation A and B is stable in the 2D Routh-Hurwitz sense of \autoref{eq:routh2d} $(\Delta_{12}>0)$, then $\Lambda\text{Tr }A-\det{A_{\bar{c}}}<0$.
 
-  What if nations A and B are in an arms race scenario $(\Delta_{12}<0)$ while nation C disarms? Then \[\det{A}_{\bar{c}}=-p\Delta_{12} >0\] and the 3D Routh-Hurwitz condition of \autoref{eq:routh3d} is already violated. Under the model logic, the arms race that A and B are already embroiled is not influenced by the disarmement of nation C.
+  What if nations A and B are in an arms race scenario $(\Delta_{12}<0)$ while nation C disarms? Then \[\det{A}_{\bar{c}}=-p\Delta_{12} >0\] and the 3D Routh-Hurwitz condition of \autoref{eq:routh3d} is already violated. Under the model logic, the arms race that A and B are already embroiled is not influenced by the disarmament of nation C.
 
-    Reasoning further, we could assume that C dropping out makes their economic dampening factor $p$ negligible. Assuming this, we fully recover the 2D scenario for nation A and B because $A_{\bar{c}}$ is simply
-    \[    \begin{bmatrix}\Delta_{12}&0\\
-    0 & 0 & 0\end{bmatrix}\]
+    Reasoning further, we could assume that C dropping out makes their economic dampening factor $p$ negligible. Assuming this, we fully recover the 2D scenario for nation A and B because $A_{\bar{c}}$ is simply becomes
+    \[    A_{\bar{c}}=\begin{bmatrix}A_{12}&\mathbf{0}\\
+    \mathbf{0}^T & 0 \end{bmatrix}\]
 \section{Richardson 3D: Toy Scenarios}
-What follows are some toy scenarios to which the 3 nation Richardson model can be applied. The first scenario ignores the drift term $g$. The subsequent scenarios incorporate the drift term.
+What follows are some toy scenarios to which the 3 nations model has been applied to get a feel for how to reason about it. The solutions were solved numerically. An aside on the nullplanes can be found in \autoref{sec:nullplane}.
 \subsection{Richardson 3D: Peaceful times? Equilibrium at Origin}
-The purpose of this scenario shown in \autoref{fig:peace} is to depict a stable solution. Nations A and B are twice as strong as nation C, in terms of economic dampening $m=n=1,~p=1$.
-
-	\textbf{Takeaway: } Nation A's lower spending and economic strength, de-escalate the arms race between Nation B and C (\textbf{stable})
-    \begin{figure}
+The purpose of this scenario shown in \autoref{fig:peace} is to depict a stable solution under an alliance. Nations A and B are twice as strong as nation C: they have less economic dampening $(m=n=1,~p=2)$. Nation B and Nation C might be planning on attacking one another $(b_3=c_2=1)$. Seemingly, nations B and C are both allied with nation A $(b_1=c_1=0.01)$, whereas nation A is quietly arming itself 10\% more than both nations respectively. Nation A's lower spending and economic strength, and alliances with nations B and C de-escalate the arms race between Nation B and C (\textbf{stable})
+	\begin{figure}[H]
       \centering
-      \includegraphics[height=0.9\textheight,width=\textwidth,keepaspectratio]{../figures/richardson_3D_0_0_0.png}
+      \includegraphics[height=0.6\textheight,width=\textwidth,keepaspectratio]{../figures/richardson_3D_0_0_0.png}
       \caption{Peaceful Times}
       \label{fig:peace}
     \end{figure}
+    \newpage
 \subsection{Richardson 3D: Allies?}
-\autoref{fig:allies}
-    \begin{figure}
+In \autoref{fig:allies}, Nation A and B are allies: $a_2=0$ and $b_1=0$. Nation C is stronger than both of them $(p=0.5 < m=n=1)$. The issue here is, something has transpired between B and C such that they have started stocking up weapons against eachother. In spite or having an ally in nation A to potentially back nation B up, the arms race gets worse. \begin{figure}[H]
       \centering
-      \includegraphics[height=0.9\textheight,width=\textwidth,keepaspectratio]{../figures/richardson_0.5_3D_0_0_0.png}
-      \caption{Figure}
+      \includegraphics[height=0.7\textheight,width=\textwidth,keepaspectratio]{../figures/richardson_0.1_0.5_3D_0_0_0.png}
+      \caption{A feud develops between nations B and C, but nation A and C are still allies}
       \label{fig:allies}
     \end{figure}
-      \begin{itemize}
-	\item Nation A and B are allies: $a_2=0$ and $b_1=0$. Nation C is stronger than both of them $p>m,n$. 
-	\item \textbf{Takeaway: } Nation B and C are in an arms race. The trajectories are \textbf{unstable}.
-      \end{itemize}
+    So what happens if the other weak nation A, decides to break its alliance with nation C, and join the arms race? Well, matters will only get worse. Nation A its bumps up to $a_3=1$ to try to help nation B, nation C reacts and starts spending on nation A $c_3=1$. The result is shown in \autoref{fig:trucebroke}. The determinant from the first system triples in value to $1.5$. Note that nation C is starting to get stretched thin by spending on both nations B and C: the steepness of the eigenvector is further away from the BC plane than it was before nation A decided to enter the arena.
+    \begin{figure}[H]
+      \centering
+      \includegraphics[height=0.9\textheight,width=\textwidth,keepaspectratio]{../figures/richardson_1_0.5_3D_0_0_0.png}
+      \caption{The alliance is broken and the arms race escalates}
+      \label{fig:trucebroke}
+    \end{figure}
+
+    \textbf{Takeaway: } Nation B and C are in an arms race but have mutual ally A. A decides to break the alliance, and break its alliance with nation C. The \textbf{unstable} trajectories 
 \subsection{Richardson 3D: Beef?} 
     \begin{figure}
       \centering
-      \includegraphics[height=0.9\textheight,width=\textwidth,keepaspectratio]{../figures/richardson_0.25_3D_-1_-1_1.png}
+      \includegraphics[height=0.9\textheight,width=\textwidth,keepaspectratio]{../figures/richardson_0_0.25_3D_-1_-1_1.png}
+      \caption{Peaceful nations A and B abiding nation C's aggression}
+      \label{fig:patience}
     \end{figure}
-      \begin{itemize}
-	\item Nations A and B are the same strength $m=n$. They are pacifists. $a_2=a_3=b_1=b_3=0$. They have a disposition of good will $g_1=g_2=-1$.
-	\item Nation C is four times as strong as them. $p=\frac{1}{4}$. They have beef $q=1$. They are also spending money on both of the pacifist nations.
-      \end{itemize}
-\subsection{Richardson 3D: Offended!} 
-    \begin{figure}
+Nations A and B are the same strength $m=n$. They are pacifists ($a_2=a_3=b_1=b_3=0$), at least in terms of spending on the other two nations. They have a disposition of good will $g_1=g_2=-1$. Qualitatively, this has the effect of pulling solutions out of the positive orthant in their direction.
+Nation C, on the other hand, is not pacifistic. They are also four times as strong as them ($p=\frac{1}{4},m,n=1$). For  whatever reason, both of the weaker nations A and B have aggrieved nation C. Nation C starts stockpiling weapons against nations A and B. This scenario is depicted in \autoref{fig:patience}
+Unfortunately, nation A loses patience with nation C. They become offended at the behaviour. Their disposition flips $g_1=1$ and they start spending on nation C $(a_3=1)$ This switch is depicted in \autoref{fig:offended}.
+\begin{figure}[H]
       \centering
-      \includegraphics[height=0.9\textheight,width=\textwidth,keepaspectratio]{../figures/richardson_1_0.25_3D_-1_-1_1.png}
+      \includegraphics[height=0.9\textheight,width=\textwidth,keepaspectratio]{../figures/richardson_1_0.25_3D_1_-1_1.png}
+      \caption{In spite of the aggression of the stronger nation C, the arms spending dies out}
+      \label{fig:offended}
     \end{figure}
-      \begin{itemize}
-	\item Nation C ticks off nation A. Their disposition flips from $g_1=-1$ to $g_2=1$ (aggrieved). 
-	\item They take the bait and start spending on nation C $a_3=1$.
-	\item An arms race ensues! ($\textbf{unstable}$)
-      \end{itemize}
 \section{Conclusion}
-  Mathematical modelling can offer an interesting vantage point for coneptualizing geopolitical scenarios.
+  Mathematical modelling can offer an interesting vantage point for conceptualizing geopolitical scenarios.
   \subsection{Summary}
     \begin{itemize}
-      \item \textbf{Scenario 1:} A strong nation stabilizes the arms race of two weaker nations.
+      \item \textbf{Scenario 1:} A weak nation tips the scales in an arms race of two weaker nations.
       \item \textbf{Scenario 2:} Nation A and B are weaker nations who are allies. They're spending on the stronger nation C escalates to an arms race.
       \item \textbf{Scenario 3:} Nation C is antagonistic and nations B and C are peaceful. Nation A gets offended by nation C and starts spending on nation C. In spite of the pacifist, neutral ally in nation B: an arms race ensues.
     \end{itemize}
 
-\section{Discusssion}
-\section{Future Work}
+\section{Limitations and Future Work}
+\subsection{Limitations}
+One of the main limitations of the model is that it is lacking boundary constraints other than the implicit $x_i\geq 0$ we have informally referred to.
   \begin{itemize}
     \item Streamline the codebase for less plugging in of parameters to generate the plots
     \item Study the drift terms $\left[g_1,g_2,g_3\right]$ more in depth
@@ -292,7 +293,7 @@ Following \cite[Chap. 7~]{boyce2013elementary} to solve \ref{eq:model1} we look 
     b & 0 \\
   \end{bmatrix}.
 \end{equation}
-The characteristic polynomial of $M$ is 
+The characteristic polynomial of $A$ is 
 \begin{eqnarray}
   p(\lambda) &= \lambda^2 - \text{Tr} A \lambda + \det{A}\\
 	     &= \lambda^2 - ab
@@ -317,7 +318,7 @@ Hence, $v_1 = \left(\sqrt{\frac{a}{b}},1\right)$ is an eigenvector for matrix $A
 \end{align*}
 Let $P$ denote the transformation matrix
 \begin{equation*}
-  P:=\begin{bmatrix}\xi_1\\ \xi_2\end{bmatrix}=\begin{bmatrix}\sqrt{\frac{a}{a+b}} & \sqrt{\frac{a}{a+b}}\\
+  P:=\begin{bmatrix}\xi_1 & \xi_2\end{bmatrix}=\begin{bmatrix}\sqrt{\frac{a}{a+b}} & \sqrt{\frac{a}{a+b}}\\
   \sqrt{\frac{b}{a+b}} & -\sqrt{\frac{b}{a+b}}
 \end{bmatrix}
 \end{equation*}
@@ -401,7 +402,7 @@ The Wronskian of these vectors is
 \begin{equation}
   \phi(t) = c_1e^{\sqrt{ab}t}v_1 + c_2 e^{-\sqrt{ab}t}v_2,\quad c_1,c_2 \in \R
 \end{equation}
-where $c_1,c_2$ are determined from the initial condition $x(0)=x_0$, and $y(0)=y_0$. To get back our initial conditions in terms of $(x_0,y_0)$, we apply $P$
+where $c_1,c_2$ are determined from the initial condition $x(0)=x_0$, and $y(0)=y_0$. 
 %\begin{align*} 
 %  P\begin{bmatrix}u_0\\v_0\end{bmatrix} &= \begin{bmatrix}x_0 \\ y_0 \end{bmatrix}\\
 %				       &= \begin{bmatrix}(x_0,y_0)\cdot\xi_1 \\
@@ -518,8 +519,8 @@ For the $x$-nullcline and $y$-nullcline, we examine
       y
     \end{bmatrix}
 \]
-respectively. In the first case, $a>0$ implies $y=0$ for points on the $x$-nullcline. Similarly, $b>0$ implies $x_0$ for the $y$-nullcline.
-\begin{figure}[ht]
+respectively. In the first case, $a>0$ implies $y=0$ for points on the $x$-nullcline. Similarly, $b>0$ implies $x_0=0$ for the $y$-nullcline.
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{../figures/model_1_curves.png}
   \caption{Phase Portrait for Mutual Fear model. Hyperbolic Trajectories}
@@ -595,8 +596,33 @@ The $x$- and $y$- nullclines for the damped model are given by solving the syste
     x &= \frac{a}{m}y + \frac{g_1}{m}\\
     y &= \frac{b}{n}x + \frac{g_2}{n}
   \end{align*}
+  \subsection{3D Model Nullplanes}\label{sec:nullplane}
+  The 3D model was solved numerically. In a similar fashion to the previous section, the nullplanes are obtained by setting \autoref{eq:nation} to zero.
+
+    \begin{equation}
+    \begin{bmatrix}
+      0 \\ 0 \\ 0
+    \end{bmatrix}
+    = \begin{bmatrix}
+      -m & a_{2} & a_{3} \\
+      b_1 & -n & b_3 \\
+      c_1 & c_2 & -p
+      \end{bmatrix}
+      \begin{bmatrix}
+	x \\ y \\ z
+	\end{bmatrix}+\begin{bmatrix}g_{1}\\g_{2}\\g_{3}\end{bmatrix}
+  \end{equation}
+
+
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/richardson_0_1.25_3D_1_1_1.png}
+  \caption{How the nullplanes look in the positive orthant}
+  \label{fig:nullplane}
+\end{figure}
   \section{Numerical Codes}\label{sec:codes}
-  The numerical codes for generating the figures are provided below. Parameters for the matrix can be set at the top of each file. The simulations can be run in \href{octave.org}{GNU Octave} or \href{https://www.mathworks.com/products/matlab.html}{MATLAB} although the latter may provide some fuss about \texttt{print} and \texttt{endfor}.
+  The numerical codes for generating the figures are provided below. Parameters for the matrix can be set at the top of each file. The simulations can be run in \href{octave.org}{GNU Octave} or \href{https://www.mathworks.com/products/matlab.html}{MATLAB} although the latter may provide some fuss about \texttt{print} and \texttt{endfor}. To generate \autoref{fig:peace} and \autoref{fig:allies}, solutions in the positive orthant, we had variables \texttt{THETA}  and \texttt{PHI} correspond to angular ranges $\left[0,\pi\right]$ and $\left[0,\frac{\pi}{2}\right]$ respectively. To show trajectories in all of $\R^3$, we gave the full angular range $\left[0,2\pi\right]$ and $\left[-\frac{\pi}{2},\frac{\pi}{2}\right]$ to \texttt{ode45}. The variable \texttt{lb} was set to $-2$, to display all of the orthants. The \texttt{view}'s were selected from the shell by moving the plot around live. Azimuth and elevation 40 and 14 were used for the main 3D plots, and 108 and 30 to display the nuccplane plot.
   \lstinputlisting[
     caption={GNU Octave script for the Mutual Fear model (\texttt{hyperbola.m}).},
     label={lst:hyperbola}
